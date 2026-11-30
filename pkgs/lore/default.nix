@@ -62,8 +62,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     export RUSTFLAGS
   '';
 
-  # The suite takes several times as long as the build, and its timing tests fail under load.
-  # The NixOS test checks the packaging.
+  # Upstream CI runs the suite. Here it takes several times as long as the build, and its timing
+  # tests fail under load. The NixOS test checks the packaging.
   doCheck = false;
 
   postInstall = ''
