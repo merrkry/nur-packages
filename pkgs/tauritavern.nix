@@ -87,10 +87,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--workspace"
     "--tests"
   ];
+  # Upstream's `test:dom` needs Playwright browser binaries and `test:perf` needs
+  # `rustup`, `valgrind`, and Chromium, none of which work in the Nix sandbox.
   preCheck = ''
-    pnpm run test:browser
     pnpm run test:contracts
-    pnpm run test:ui
   '';
 
   meta = {
