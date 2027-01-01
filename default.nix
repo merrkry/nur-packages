@@ -23,7 +23,7 @@ in
 packages
 // {
   lib = import ./lib { inherit pkgs; };
-  modules = import ./modules;
+  inherit (import ./modules) nixosModules homeModules;
   overlays = import ./overlays;
 
   # Top-level packages must evaluate without import from derivation (IFD).
